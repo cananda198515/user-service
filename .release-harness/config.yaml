@@ -1,6 +1,6 @@
 schema_version: 1
 project:
-  name: replace-with-service-name
+  name: user-service
   language: java
   build_tool: maven
 release:
@@ -8,11 +8,11 @@ release:
   versioning: semver
 review:
   reviewers:
-    - replace-with-github-reviewer
+    - cananda198515
 deployment:
   provider: gcp-cloud-run
-  dev_service: replace-with-dev-service
-  prod_service: replace-with-prod-service
+  dev_service: user-service-dev
+  prod_service: user-service-prod
 approvals:
   technical: required
   business: required
