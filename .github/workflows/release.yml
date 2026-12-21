@@ -1,0 +1,19 @@
+name: Release - After Merge
+on:
+  pull_request:
+    types: [closed]
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: release-init-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+jobs:
+  release-init:
+    if: github.event.pull_request.merged == true
+    permissions:
+      contents: read
+    uses: cananda198515/release-management-harness/.github/workflows/reusable-release-init.yml@00e7a19b1fc8e698e23918935b93281dec9ae2e6
+    with:
+      merged-sha: ${{ github.event.pull_request.merge_commit_sha }}
+      pr-number: ${{ github.event.pull_request.number }}
