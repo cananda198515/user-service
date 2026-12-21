@@ -8,7 +8,7 @@ release:
   versioning: semver
 review:
   reviewers:
-    - cananda198515
+    - chamildev1985-beep
 deployment:
   provider: gcp-cloud-run
   dev_service: user-service-dev
