@@ -1,12 +1,12 @@
 ---
 name: initRelease
-description: Safely find or create a release pull request
+description: Safely initialize or reuse a PR, request human review and report release readiness
 agent: agent
 ---
-Read AGENTS.md and the release security specifications. The current workspace must be the Java Maven application repository.
+You are in the consuming Java Maven repository. Read AGENTS.md and the release security specifications if available.
 
-Run `python -m harness_core.init_release_cli --target .` to inspect the proposed PR and release correlation ID without creating anything. If the harness is installed in a different Python environment, locate that environment first.
-
-If a new PR is needed, ask the developer for explicit authorization before running `python -m harness_core.init_release_cli --target . --execute`.
-
-Do not push branches, bypass checks, approve PRs, merge, or deploy. If an existing PR lacks a correlation marker, report `existing-unlinked` without editing the PR. Report actual PR URL and release ID only after successful execution.
+1. Run `python -m harness_core.init_release_command --target .` using the Python environment where release-management-harness is installed. This is read-only.
+2. Report the PR action, correlation ID, existing PR URL, configured human reviewers, four CI check statuses, governance and Copilot verification status.
+3. If a new PR or reviewer request is needed, ask for explicit authorization before running `python -m harness_core.init_release_command --target . --execute`.
+4. Do not push, merge, approve, modify rulesets or deploy. GitHub Actions runs CI automatically after PR creation and Phase 3 only after a human-approved merge.
+5. If governance/Copilot is NOT_VERIFIED, explain that configuration was not checked, not that it passed. Never claim review approval from a review request.
