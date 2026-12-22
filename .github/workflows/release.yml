@@ -13,7 +13,7 @@ jobs:
     if: github.event.pull_request.merged == true
     permissions:
       contents: read
-    uses: cananda198515/release-management-harness/.github/workflows/reusable-release-init.yml@00e7a19b1fc8e698e23918935b93281dec9ae2e6
+    uses: cananda198515/release-management-harness/.github/workflows/reusable-release-init.yml@55949fcb2bebdb9d17250c2c954240eb9777cf22
     with:
       merged-sha: ${{ github.event.pull_request.merge_commit_sha }}
       pr-number: ${{ github.event.pull_request.number }}

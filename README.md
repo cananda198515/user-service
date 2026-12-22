@@ -59,11 +59,11 @@ App listens on `http://localhost:8080`. H2 console: `http://localhost:8080/h2-co
 mvn test
 ```
 
-Runs Mockito unit tests and `@SpringBootTest` API integration tests. Post-deployment tests are excluded.
+Runs Mockito unit tests and in-process `@SpringBootTest` API tests. Post-deployment tests are not part of `mvn test` or `mvn install`.
 
 ### Post-deployment integration tests
 
-These hit a **live** base URL with Rest Assured (tag: `post-deployment`).
+These hit a **live** base URL with Rest Assured (tag: `post-deployment`). They are not bound to `mvn test` or `mvn install`.
 
 1. Start or deploy the service.
 2. Run:

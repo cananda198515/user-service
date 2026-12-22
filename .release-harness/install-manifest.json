@@ -1,0 +1,23 @@
+{
+  "managed_files": {
+    ".github/copilot-instructions.md": {
+      "sha256": "97956d647f9d195281cceccaca644c47d4ad21715359d37180cf150dc4f9ce7b"
+    },
+    ".github/instructions/java-review.instructions.md": {
+      "sha256": "8af0951c1eee0f404cd758f75f3b0a69445aee354041d361130f2e25243499e8"
+    },
+    ".github/instructions/workflow-review.instructions.md": {
+      "sha256": "d862dfee516088183ad0359c9deb7d817b4916bbea41b14bb0fa5ba3fcdd2f31"
+    },
+    ".github/workflows/harness-pr-validation.yml": {
+      "sha256": "53b3f05e7bd7613cc03fbaff12e8831e5b892806d00367cfad065f2286ff61bc"
+    },
+    ".github/workflows/pr-validation.yml": {
+      "sha256": "6334925ad80fb212a370bb5f198cbe92dc01f30935bbb95e28524fcf1aac3070"
+    },
+    ".github/workflows/release.yml": {
+      "sha256": "6299e94bbc6580e9e745a2fb21533a615015ce8e3741e01b22524fa54f6ce8b5"
+    }
+  },
+  "schema_version": 1
+}
