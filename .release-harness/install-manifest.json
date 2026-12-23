@@ -16,7 +16,7 @@
       "sha256": "6334925ad80fb212a370bb5f198cbe92dc01f30935bbb95e28524fcf1aac3070"
     },
     ".github/workflows/release.yml": {
-      "sha256": "6299e94bbc6580e9e745a2fb21533a615015ce8e3741e01b22524fa54f6ce8b5"
+      "sha256": "d2ec2b27f2a49576ba66453fe29ea154bcae1cd7589bcb34b44f8b6188651a42"
     }
   },
   "schema_version": 1
