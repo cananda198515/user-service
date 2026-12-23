@@ -1,0 +1,17 @@
+name: PR Validation
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+permissions:
+  contents: read
+  pull-requests: read
+concurrency:
+  group: pr-validation-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  validate:
+    # Bootstrap reference only. Pin to a full commit SHA after publishing the harness workflow.
+    uses: cananda198515/release-management-harness/.github/workflows/reusable-pr-validation.yml@main
+    with:
+      java-version: '21'

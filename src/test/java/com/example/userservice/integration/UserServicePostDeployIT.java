@@ -16,13 +16,9 @@ import org.junit.jupiter.api.Test;
 /**
  * Post-deployment smoke tests that hit a live base URL.
  *
- * <p>Excluded from the default {@code mvn test} run. Run after deploying with:
+ * <p>Not part of {@code mvn test} or {@code mvn install}. Run only after the service is up:
  * <pre>
  *   mvn failsafe:integration-test failsafe:verify -DbaseUrl=http://localhost:8080
- * </pre>
- * or:
- * <pre>
- *   mvn verify -Dgroups=post-deployment -DexcludedGroups= -DbaseUrl=http://host:port
  * </pre>
  */
 @Tag("post-deployment")

@@ -70,6 +70,12 @@
                     <argLine>-Dnet.bytebuddy.experimental=true</argLine>
                 </configuration>
             </plugin>
+            <!--
+                spring-boot-starter-parent binds failsafe to verify whenever this plugin
+                is declared. Disable that inherited execution so post-deployment tests
+                are not part of mvn test / mvn install. Run them only against a live service:
+                mvn failsafe:integration-test failsafe:verify -DbaseUrl=http://localhost:8080
+            -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-failsafe-plugin</artifactId>
@@ -83,10 +89,8 @@
                 </configuration>
                 <executions>
                     <execution>
-                        <goals>
-                            <goal>integration-test</goal>
-                            <goal>verify</goal>
-                        </goals>
+                        <id>default</id>
+                        <phase>none</phase>
                     </execution>
                 </executions>
             </plugin>

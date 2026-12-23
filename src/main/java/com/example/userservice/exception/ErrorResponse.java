@@ -1,6 +1,7 @@
 package com.example.userservice.exception;
 
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.List;
 
 public class ErrorResponse {
@@ -25,7 +26,7 @@ public class ErrorResponse {
 
     public ErrorResponse(int status, String error, String message, String path, List<String> details) {
         this(status, error, message, path);
-        this.details = details;
+        this.details = copyOf(details);
     }
 
     public Instant getTimestamp() {
@@ -69,10 +70,19 @@ public class ErrorResponse {
     }
 
     public List<String> getDetails() {
-        return details;
+        return copyOf(details);
     }
 
     public void setDetails(List<String> details) {
-        this.details = details;
+        this.details = copyOf(details);
+    }
+
+    private static List<String> copyOf(List<String> source) {
+        if (source == null) {
+            return null;
+        }
+        List<String> copy = new ArrayList<>(source.size());
+        copy.addAll(source);
+        return copy;
     }
 }
